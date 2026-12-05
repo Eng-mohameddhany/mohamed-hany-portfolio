@@ -1,0 +1,2991 @@
+<!DOCTYPE html>
+<html lang="en" color-scheme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Hany — Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Design tokens ===== */
+    :root, [data-theme="dark"] {
+      --bg-1: #0d1330;
+      --bg-2: #050816;
+      --ink: #f1f4ff;
+      --ink-2: #aab3d6;
+      --card: rgba(255,255,255,0.045);
+      --card-border: rgba(150,160,255,0.2);
+      --hairline: rgba(150,160,255,0.16);
+      --accent: #8b93ff;
+      --accent-2: #8b93ff;
+      --on-accent: #060a1f;
+      --shadow: 0 18px 50px rgba(2,8,20,0.55);
+      --glow: rgba(139,147,255,0.35);
+      --page-bg: radial-gradient(1200px 600px at 80% -10%, rgba(139,147,255,0.14), transparent 60%), linear-gradient(170deg, #0d1330, #050816 60%);
+      --glass-bg: linear-gradient(160deg, rgba(255,255,255,.17), rgba(255,255,255,.05) 52%, rgba(139,147,255,.12));
+      --glass-border: rgba(150,160,255,.30);
+      --glass-shadow: inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 0 rgba(6,10,31,.30), 0 10px 24px rgba(2,8,20,.30);
+      --glass-hover-border: rgba(150,160,255,.55);
+      --primary-bg: linear-gradient(155deg, rgba(190,196,255,.98), rgba(139,147,255,.88) 55%, rgba(120,130,255,.82));
+      --nav-stuck-bg: color-mix(in srgb, var(--bg-1) 52%, transparent);
+      --nav-stuck-shadow: 0 14px 34px rgba(3,7,24,.42);
+      --active-nav-bg: rgba(255,255,255,.16);
+      --active-nav-border: rgba(255,255,255,.20);
+      --active-nav-shadow: 0 2px 10px rgba(3,7,24,.30), inset 0 1px 0 rgba(255,255,255,.18);
+      --chat-bg: rgba(11,16,42,.93);
+      --bot-bubble: rgba(139,147,255,.13);
+      --star-color: 226,232,255;
+      --star-accent: 139,147,255;
+      --font-body: Inter, system-ui, -apple-system, sans-serif;
+      --font-heading: Inter, system-ui, -apple-system, sans-serif;
+      --letter-spacing-eyebrow: 0.16em;
+      --text-transform-eyebrow: uppercase;
+      --heading-lh: 1.2;
+      --body-lh: 1.65;
+    }
+
+    [data-theme="light"] {
+      --bg-1: #f6f7ff;
+      --bg-2: #e6e9fb;
+      --ink: #121638;
+      --ink-2: #474d78;
+      --card: rgba(255,255,255,0.85);
+      --card-border: rgba(15,27,45,0.12);
+      --hairline: rgba(15,27,45,0.12);
+      --accent: #4338ca;
+      --accent-2: #4338ca;
+      --on-accent: #ffffff;
+      --shadow: 0 18px 40px rgba(15,27,45,0.12);
+      --glow: rgba(67,56,202,0.25);
+      --page-bg: linear-gradient(170deg, #f6f7ff, #e6e9fb 60%);
+      --glass-bg: linear-gradient(160deg, rgba(255,255,255,.95), rgba(255,255,255,.62) 55%, rgba(67,56,202,.07));
+      --glass-border: rgba(67,56,202,.20);
+      --glass-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(67,56,202,.06), 0 8px 20px rgba(20,30,60,.10);
+      --glass-hover-border: rgba(67,56,202,.38);
+      --primary-bg: linear-gradient(155deg, rgba(67,56,202,.97), rgba(67,56,202,.84) 60%, rgba(88,78,220,.82));
+      --nav-stuck-bg: rgba(255,255,255,.58);
+      --nav-stuck-shadow: 0 14px 34px rgba(15,27,45,.12);
+      --active-nav-bg: rgba(255,255,255,.84);
+      --active-nav-border: rgba(20,30,60,.09);
+      --active-nav-shadow: 0 2px 10px rgba(15,27,45,.08), inset 0 1px 0 #fff;
+      --chat-bg: rgba(251,252,255,.96);
+      --bot-bubble: rgba(67,56,202,.08);
+      --star-color: 174,130,30;
+      --star-accent: 168,116,12;
+    }
+
+    [data-lang="ar"] {
+      --font-body: "IBM Plex Sans Arabic", Inter, system-ui, sans-serif;
+      --font-heading: "Noto Kufi Arabic", "IBM Plex Sans Arabic", system-ui, sans-serif;
+      --letter-spacing-eyebrow: 0;
+      --text-transform-eyebrow: none;
+      --heading-lh: 1.45;
+      --body-lh: 1.85;
+    }
+
+    /* ===== Reset & base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: var(--body-lh);
+      color: var(--ink);
+      background: var(--page-bg);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    ul, ol { list-style: none; }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    [data-lang="ar"] { letter-spacing: 0; }
+
+    /* ===== Shared glass ===== */
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .glass:hover {
+      border-color: var(--glass-hover-border);
+    }
+    .glass-primary {
+      background: var(--primary-bg);
+      color: var(--on-accent);
+      border: 1px solid transparent;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    [data-theme="light"] .glass,
+    [data-theme="light"] .glass-primary {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    [data-theme="light"] .card {
+      background: #fff;
+    }
+
+    /* ===== Layout helpers ===== */
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-inline: clamp(18px, 4vw, 44px);
+    }
+    section {
+      padding-block: clamp(64px, 9vh, 112px);
+      scroll-margin-top: 84px;
+      position: relative;
+    }
+    section + section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1080px, calc(100% - clamp(36px, 8vw, 88px)));
+      height: 1px;
+      background: var(--hairline);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: var(--letter-spacing-eyebrow);
+      text-transform: var(--text-transform-eyebrow);
+      color: var(--accent-2);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 800;
+      line-height: var(--heading-lh);
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .body-copy {
+      font-size: 15.5px;
+      line-height: var(--body-lh);
+      color: var(--ink-2);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .orb, .starfield-canvas, .role-word, .chart-slide, .scroll-cue__bar, .connector-line { animation: none !important; transition: none !important; }
+    }
+
+    /* ===== Starfield ===== */
+    .starfield-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== Nav ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.is-stuck {
+      background: var(--nav-stuck-bg);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border-bottom-color: var(--hairline);
+      box-shadow: var(--nav-stuck-shadow);
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-inline: clamp(18px, 4vw, 44px);
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.35), transparent 55%),
+                  linear-gradient(145deg, rgba(139,147,255,0.45), rgba(80,90,200,0.25));
+      border: 1px solid rgba(255,255,255,0.25);
+      box-shadow: 0 0 0 4px rgba(139,147,255,0.12), 0 6px 18px rgba(2,8,20,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+      font-weight: 800;
+      font-size: 16.5px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .logo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.35) 50%, transparent 60%);
+      transform: translateX(-120%);
+      transition: transform 0.6s ease;
+    }
+    .logo:hover { transform: translateY(-1px); }
+    .logo:hover::after { transform: translateX(120%); }
+    .logo span { position: relative; z-index: 1; }
+    .logo .dot {
+      display: inline-block;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-inline-start: 2px;
+      vertical-align: middle;
+    }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+      justify-content: center;
+    }
+    .nav__link {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .nav__link.is-active {
+      background: var(--active-nav-bg);
+      border: 1px solid var(--active-nav-border);
+      box-shadow: var(--active-nav-shadow);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      color: var(--ink);
+    }
+    .nav__controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .toggle-pill .dim { opacity: 0.5; }
+    .toggle-pill .active-lang { color: var(--accent); }
+    .burger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 1px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    .burger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.is-open span:nth-child(2) { opacity: 0; }
+    .burger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-panel {
+      display: none;
+      position: absolute;
+      top: 74px;
+      left: 0;
+      right: 0;
+      background: var(--nav-stuck-bg);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border-bottom: 1px solid var(--hairline);
+      box-shadow: var(--nav-stuck-shadow);
+      padding: 12px clamp(18px, 4vw, 44px) 20px;
+      z-index: 39;
+    }
+    .mobile-panel.is-open { display: block; }
+    .mobile-panel a {
+      display: block;
+      padding: 12px 0;
+      height: 44px;
+      font-weight: 600;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .mobile-panel a.is-active { color: var(--accent); }
+    .mobile-panel__toggles {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding-top: clamp(48px, 9vh, 96px);
+      padding-bottom: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+    .hero__name {
+      font-family: var(--font-heading);
+      font-size: clamp(40px, 6.4vw, 68px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-shadow: 0 2px 30px rgba(139,147,255,0.55);
+    }
+    [data-theme="light"] .hero__name {
+      color: #121638;
+      text-shadow: none;
+    }
+    .hero__bar {
+      width: 84px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-top: 12px;
+      margin-bottom: 18px;
+      transform-origin: left center;
+      animation: barIn 0.9s ease forwards;
+    }
+    [data-lang="ar"] .hero__bar { transform-origin: right center; }
+    @keyframes barIn {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .role-rotator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 1.5em;
+      margin-bottom: 16px;
+    }
+    .role-rotator__bar {
+      width: 4px;
+      height: 1.2em;
+      background: var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .role-word {
+      font-weight: 800;
+      font-size: clamp(19px, 2.4vw, 26px);
+      color: var(--accent-2);
+      animation: roleIn 0.6s ease;
+    }
+    @keyframes roleIn {
+      from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0); filter: none; }
+    }
+    .hero__headline {
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.55;
+      color: var(--ink-2);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+    [data-lang="ar"] .hero__headline { max-width: 46ch; }
+    .hero__btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      min-height: 44px;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .orbs {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.5;
+      animation: orbFloat 11s ease-in-out infinite;
+    }
+    .orb--1 { width: 320px; height: 320px; background: #6366f1; top: -40px; right: 10%; animation-delay: 0s; }
+    .orb--2 { width: 240px; height: 240px; background: #22d3ee; bottom: 10%; left: 5%; animation-delay: -4s; }
+    .orb--3 { width: 180px; height: 180px; background: #a78bfa; top: 30%; right: 25%; animation-delay: -8s; }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0,0); }
+      50% { transform: translateY(-26px) translateX(14px); }
+    }
+
+    /* Chart figure */
+    .chart-figure {
+      border-radius: 24px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      height: clamp(250px, 32vw, 340px);
+      padding: 20px 20px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-figure__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .chart-figure__title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+    [data-lang="ar"] .chart-figure__title { letter-spacing: 0; text-transform: none; }
+    .chart-figure__hint {
+      font-size: 11px;
+      color: var(--ink-2);
+      opacity: 0.7;
+    }
+    .chart-stage {
+      flex: 1;
+      position: relative;
+      min-height: 0;
+    }
+    .chart-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    .chart-slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .chart-slide svg { width: 100%; height: 100%; }
+    .chart-figure__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .chart-pips { display: flex; gap: 6px; }
+    .chart-pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.3;
+      transition: opacity 0.3s;
+    }
+    .chart-pip.is-active { opacity: 1; }
+    .chart-note {
+      font-size: 11px;
+      color: var(--ink-2);
+      opacity: 0.7;
+    }
+
+    /* Tool line & scroll cue */
+    .hero-bottom {
+      position: relative;
+      padding-top: 54px;
+      margin-top: 40px;
+    }
+    .hero-bottom::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1080px, calc(100% - clamp(36px, 8vw, 88px)));
+      height: 1px;
+      background: var(--hairline);
+    }
+    .scroll-cue {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 34px;
+      background: var(--hairline);
+      overflow: hidden;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .scroll-cue__bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 42%;
+      background: linear-gradient(to bottom, transparent, var(--accent));
+      animation: cueTravel 2.4s cubic-bezier(.4,0,.2,1) infinite;
+    }
+    @keyframes cueTravel {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(280%); }
+    }
+    .tool-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 30px;
+      padding-block: 20px;
+    }
+    .tool-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .tool-item svg { width: 15px; height: 15px; flex-shrink: 0; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+
+    /* ===== About ===== */
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+    .about__lead {
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .tool-rows { margin: 22px 0; display: flex; flex-direction: column; gap: 12px; }
+    .tool-row {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 12px;
+      font-size: 15px;
+    }
+    .tool-row strong { color: var(--ink); font-weight: 700; }
+    .tool-row span { color: var(--ink-2); }
+    .about__close { display: flex; flex-direction: column; gap: 12px; }
+
+    /* ===== Skills ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .skill-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card::after {
+      content: "";
+      position: absolute;
+      bottom: -30%;
+      right: -20%;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, var(--glow), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+    .skill-card:hover::after { opacity: 1; }
+    .skill-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      margin-bottom: 14px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .skill-card:hover .skill-icon {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .skill-card:hover .skill-icon svg { stroke: var(--on-accent); }
+    .skill-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+    .skill-card h3 {
+      font-size: 17px;
+      font-weight: 750;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .skill-card p { font-size: 14.5px; color: var(--ink-2); }
+    .soft-skills-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-bottom: 14px;
+    }
+    .soft-skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .soft-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+    }
+    .soft-pill svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2.2;
+      flex-shrink: 0;
+    }
+
+    /* ===== Services ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .service-card h3 {
+      font-size: 19px;
+      font-weight: 750;
+      margin: 12px 0 8px;
+      color: var(--ink);
+    }
+    .service-card p { font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+    }
+    .service-icon svg { width: 24px; height: 24px; stroke: var(--accent); fill: none; stroke-width: 1.7; }
+
+    /* ===== Process ===== */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .process-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .process-node {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 14px;
+      z-index: 1;
+    }
+    .process-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: calc(50% + 22px);
+      width: calc(100% - 28px);
+      height: 2px;
+      background: var(--hairline);
+      transform-origin: left center;
+    }
+    [data-lang="ar"] .process-step:not(:last-child)::after {
+      left: auto;
+      right: calc(50% + 22px);
+      transform-origin: right center;
+    }
+    .process-card {
+      width: 100%;
+      text-align: start;
+      padding: 16px;
+    }
+    .process-card h3 {
+      font-size: 17px;
+      font-weight: 750;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .process-card p {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .process-output {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-2);
+    }
+    .process-output svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    [data-lang="ar"] .process-output svg { transform: scaleX(-1); }
+
+    /* ===== Pricing ===== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .price-card.is-featured {
+      transform: translateY(-6px);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 0 1px var(--glow), var(--shadow);
+      position: relative;
+    }
+    .price-card.is-featured:hover { transform: translateY(-9px); }
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    [data-lang="ar"] .popular-badge { right: auto; left: 18px; }
+    .price-card h3 {
+      font-size: 18px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    .price-value {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--accent-2);
+      line-height: 1.1;
+      unicode-bidi: isolate;
+      direction: ltr;
+    }
+    .price-features {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    .price-features svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2.2;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .price-card .btn { width: 100%; margin-top: 8px; }
+
+    /* ===== Projects ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .project-media {
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: var(--bg-2);
+      border: 1px solid var(--card-border);
+    }
+    .project-media > * {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s ease;
+    }
+    .project-media img {
+      display: block;
+      object-fit: cover;
+    }
+    .project-card:hover .project-media > * { transform: scale(1.03); }
+    .project-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px dashed var(--card-border);
+      background: rgba(139,147,255,0.04);
+    }
+    .project-placeholder svg {
+      width: 48px;
+      height: 48px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.4;
+      opacity: 0.7;
+    }
+    .dash-mock {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      padding: 12px;
+      gap: 8px;
+      background: linear-gradient(160deg, rgba(20,28,60,0.9), rgba(10,14,36,0.95));
+    }
+    [data-theme="light"] .dash-mock {
+      background: linear-gradient(160deg, #eef0ff, #e0e4f8);
+    }
+    .dash-mock__header {
+      display: flex;
+      gap: 6px;
+    }
+    .dash-mock__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.5;
+    }
+    .dash-mock__body {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      align-items: end;
+    }
+    .dash-stat {
+      background: rgba(139,147,255,0.12);
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .dash-stat strong {
+      display: block;
+      font-size: clamp(11px, 1.4vw, 15px);
+      font-weight: 800;
+      color: var(--accent);
+      unicode-bidi: isolate;
+      direction: ltr;
+    }
+    .dash-stat span {
+      font-size: 9px;
+      color: var(--ink-2);
+      opacity: 0.8;
+    }
+    .excel-mock {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      padding: 10px;
+      gap: 6px;
+      background: linear-gradient(160deg, rgba(16,40,24,0.9), rgba(8,22,14,0.95));
+    }
+    [data-theme="light"] .excel-mock {
+      background: linear-gradient(160deg, #e8f5e9, #d0e8d4);
+    }
+    .excel-mock__header {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .excel-mock__chip {
+      font-size: 8px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(76,175,80,0.2);
+      color: #81c784;
+      font-weight: 700;
+    }
+    [data-theme="light"] .excel-mock__chip { color: #2e7d32; }
+    .excel-mock__body {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 6px;
+    }
+    .excel-stat {
+      background: rgba(76,175,80,0.12);
+      border-radius: 6px;
+      padding: 6px;
+      text-align: center;
+    }
+    .excel-stat strong {
+      display: block;
+      font-size: clamp(10px, 1.3vw, 14px);
+      font-weight: 800;
+      color: #66bb6a;
+      unicode-bidi: isolate;
+      direction: ltr;
+    }
+    [data-theme="light"] .excel-stat strong { color: #2e7d32; }
+    .excel-stat span { font-size: 8px; color: var(--ink-2); }
+    .project-meta {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .project-card h3 {
+      font-size: 17px;
+      font-weight: 750;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .project-card p {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    /* ===== Certificates ===== */
+    .cert-card {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .cert-frame {
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      border: 3px solid #c9a227;
+      background: linear-gradient(160deg, #1a2244, #0f1630);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 0 0 1px rgba(201,162,39,0.3), 0 12px 40px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .cert-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    [data-theme="light"] .cert-frame {
+      background: linear-gradient(160deg, #faf6e8, #f0e6c8);
+    }
+    .cert-seal {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f0d060, #c9a227 60%, #8a7018);
+      border: 2px solid #e8c84a;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cert-seal svg { width: 28px; height: 28px; fill: #5a4808; }
+    .cert-frame__title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #e8d48b;
+      text-align: center;
+    }
+    [data-theme="light"] .cert-frame__title { color: #5a4808; }
+    .cert-frame__sub {
+      font-size: 11px;
+      color: #c9b87a;
+      text-align: center;
+    }
+    [data-theme="light"] .cert-frame__sub { color: #7a6820; }
+    .cert-info .chip { margin-bottom: 12px; }
+    .cert-info h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .cert-info .meta {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      margin-bottom: 4px;
+    }
+    .cert-info .detail {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      margin: 14px 0 18px;
+      line-height: 1.55;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s, visibility 0.25s;
+      padding: 20px;
+    }
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox__inner {
+      max-width: 90vw;
+      max-height: 86vh;
+      position: relative;
+    }
+    .lightbox__close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #fff;
+    }
+    .lightbox .cert-frame {
+      width: min(640px, 90vw);
+      max-height: 80vh;
+      cursor: default;
+    }
+
+    /* ===== Contact ===== */
+    .contact-block {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .contact-icons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin: 28px 0 24px;
+      flex-wrap: wrap;
+    }
+    .contact-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s, color 0.25s;
+    }
+    .contact-icon:hover {
+      transform: translateY(-3px);
+      color: var(--accent);
+    }
+    .contact-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+    }
+    .contact-block .btn { margin-bottom: 16px; }
+    .back-home {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .back-home:hover { color: var(--accent); }
+
+    /* ===== Footer ===== */
+    .footer {
+      padding: 40px 0 32px;
+      border-top: 1px solid var(--hairline);
+      text-align: center;
+    }
+    .footer__name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .footer__role {
+      font-size: 14px;
+      color: var(--ink-2);
+      margin-bottom: 2px;
+    }
+    .footer__tools {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 20px;
+    }
+    .footer__find {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      margin-bottom: 0;
+    }
+    [data-lang="ar"] .footer__find { letter-spacing: 0; text-transform: none; }
+    .marketplaces {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+      margin-bottom: 20px;
+      flex-wrap: nowrap;
+    }
+    .marketplaces img {
+      display: block;
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+    .footer__copy {
+      font-size: 12px;
+      color: var(--ink-2);
+      opacity: 0.6;
+    }
+
+    /* ===== Floating controls ===== */
+    .side-arrow {
+      position: fixed;
+      right: 22px;
+      bottom: 26px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 45;
+      transition: opacity 0.24s, transform 0.24s;
+    }
+    [data-lang="ar"] .side-arrow { right: auto; left: 22px; }
+    .side-arrow svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 2;
+    }
+    .chat-launcher {
+      position: fixed;
+      right: 22px;
+      bottom: 84px;
+      height: 44px;
+      padding-inline: 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 60;
+      transition: opacity 0.24s, transform 0.24s;
+    }
+    [data-lang="ar"] .chat-launcher { right: auto; left: 22px; }
+    .chat-launcher.is-away {
+      opacity: 0;
+      transform: translateY(16px) scale(0.94);
+      pointer-events: none;
+    }
+    .chat-launcher svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      flex-shrink: 0;
+    }
+    .chat-launcher__text { white-space: nowrap; }
+
+    /* ===== Chat panel ===== */
+    .chat-panel {
+      position: fixed;
+      right: 22px;
+      bottom: 140px;
+      width: 348px;
+      max-height: min(560px, calc(100vh - 172px));
+      border-radius: 20px;
+      background: var(--chat-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 26px 70px rgba(2,6,20,.55);
+      display: flex;
+      flex-direction: column;
+      z-index: 65;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.22s, transform 0.22s, visibility 0.22s;
+    }
+    [data-lang="ar"] .chat-panel { right: auto; left: 22px; }
+    .chat-panel.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .chat-header h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .chat-header p {
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+    .chat-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 120px;
+    }
+    .bubble {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .bubble--bot {
+      background: var(--bot-bubble);
+      border: 1px solid var(--card-border);
+      border-bottom-left-radius: 5px;
+      align-self: flex-start;
+      color: var(--ink);
+    }
+    [data-lang="ar"] .bubble--bot { border-bottom-left-radius: 14px; border-bottom-right-radius: 5px; }
+    .bubble--user {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-bottom-right-radius: 5px;
+      align-self: flex-end;
+    }
+    [data-lang="ar"] .bubble--user { border-bottom-right-radius: 14px; border-bottom-left-radius: 5px; }
+    .typing {
+      display: flex;
+      gap: 4px;
+      padding: 10px 14px;
+      align-self: flex-start;
+    }
+    .typing span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: bounce 1s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.15s; }
+    .typing span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-5px); }
+    }
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 14px 10px;
+    }
+    .chat-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px dashed var(--card-border);
+      color: var(--ink-2);
+      background: transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .chat-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--hairline);
+    }
+    .chat-input {
+      flex: 1;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      padding: 0 12px;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    .chat-input::placeholder { color: var(--ink-2); opacity: 0.7; }
+    .chat-send {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-bg);
+      color: var(--on-accent);
+      flex-shrink: 0;
+    }
+    .chat-send svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+    [data-lang="ar"] .chat-send svg { transform: scaleX(-1); }
+    .chat-note {
+      font-size: 11px;
+      color: var(--ink-2);
+      padding: 0 14px 12px;
+      line-height: 1.45;
+    }
+    .chat-note a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1150px) {
+      .nav__link { padding: 6px 10px; font-size: 13.5px; }
+    }
+    @media (max-width: 1100px) {
+      .process-grid { grid-template-columns: repeat(3, 1fr); }
+      .process-step:nth-child(3)::after { display: none; }
+      .toggle-pill .label-text { display: none; }
+    }
+    @media (max-width: 1000px) {
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .soft-skills { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-step:nth-child(2)::after,
+      .process-step:nth-child(4)::after { display: none; }
+      .about__grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .nav__links { display: none; }
+      .burger { display: flex; }
+      .projects-grid,
+      .services-grid,
+      .pricing-grid { grid-template-columns: 1fr; }
+      .tool-line {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        justify-content: center;
+        gap: 14px 24px;
+      }
+      .hero__grid { grid-template-columns: 1fr; }
+      .chart-figure { max-width: 100%; }
+      .price-card.is-featured { transform: none; }
+      .price-card.is-featured:hover { transform: translateY(-3px); }
+    }
+    @media (max-width: 800px) {
+      .cert-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .side-arrow { right: 12px; width: 42px; height: 42px; }
+      [data-lang="ar"] .side-arrow { left: 12px; right: auto; }
+    }
+    @media (max-width: 620px) {
+      .chat-launcher {
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border-radius: 50%;
+        right: 14px;
+        bottom: 82px;
+        justify-content: center;
+      }
+      [data-lang="ar"] .chat-launcher { left: 14px; right: auto; }
+      .chat-launcher__text { display: none; }
+      .chat-panel {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        max-height: 72vh;
+        border-radius: 18px;
+      }
+      [data-lang="ar"] .chat-panel { left: 10px; right: 10px; }
+      .chat-launcher.is-panel-open { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero__name { font-size: clamp(42px, 13vw, 54px); }
+      .hero__btns { display: grid; grid-template-columns: 1fr 1fr; }
+      .soft-skills { grid-template-columns: 1fr; }
+      .chart-figure { height: auto; min-height: 220px; }
+      .chart-stage { min-height: 118px; }
+      .tool-item { font-size: 12px; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-step::after { display: none !important; }
+      .process-step {
+        flex-direction: row;
+        text-align: start;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .process-node { margin-bottom: 0; flex-shrink: 0; }
+      .process-card { text-align: start; }
+    }
+    @media (max-width: 560px) {
+      .scroll-cue { height: 28px; }
+      .hero-bottom { padding-top: 40px; }
+    }
+  </style>
+  <link rel="stylesheet" href="animations.css">
+</head>
+<body data-theme="dark" data-lang="en">
+  <canvas class="starfield-canvas" aria-hidden="true"></canvas>
+
+  <!-- Nav -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="#home" class="logo" aria-label="Mohamed Hany — Home">
+        <span>MH<span class="dot"></span></span>
+      </a>
+      <div class="nav__links" id="navLinks">
+        <a href="#home" class="nav__link is-active" data-section="home">Home</a>
+        <a href="#about" class="nav__link" data-section="about">About</a>
+        <a href="#skills" class="nav__link" data-section="skills">Skills</a>
+        <a href="#services" class="nav__link" data-section="services">Services</a>
+        <a href="#process" class="nav__link" data-section="process">Process</a>
+        <a href="#pricing" class="nav__link" data-section="pricing">Pricing</a>
+        <a href="#projects" class="nav__link" data-section="projects">Projects</a>
+        <a href="#certificates" class="nav__link" data-section="certificates">Certificates</a>
+        <a href="#contact" class="nav__link" data-section="contact">Contact</a>
+      </div>
+      <div class="nav__controls">
+        <button class="toggle-pill glass" id="langToggle" aria-label="Switch language between English and Arabic">
+          <span class="active-lang" data-lang-label="en">EN</span>
+          <span class="dim">/</span>
+          <span class="dim" data-lang-label="ar">ع</span>
+        </button>
+        <button class="toggle-pill glass" id="themeToggle" aria-label="Switch between light and dark mode">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span class="label-text" id="themeLabel">Light</span>
+        </button>
+        <button class="burger glass" id="burger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <a href="#home" data-section="home">Home</a>
+      <a href="#about" data-section="about">About</a>
+      <a href="#skills" data-section="skills">Skills</a>
+      <a href="#services" data-section="services">Services</a>
+      <a href="#process" data-section="process">Process</a>
+      <a href="#pricing" data-section="pricing">Pricing</a>
+      <a href="#projects" data-section="projects">Projects</a>
+      <a href="#certificates" data-section="certificates">Certificates</a>
+      <a href="#contact" data-section="contact">Contact</a>
+      <div class="mobile-panel__toggles">
+        <button class="toggle-pill glass" id="langToggleMobile" aria-label="Switch language between English and Arabic">
+          <span class="active-lang" data-lang-label="en">EN</span>
+          <span class="dim">/</span>
+          <span class="dim" data-lang-label="ar">ع</span>
+        </button>
+        <button class="toggle-pill glass" id="themeToggleMobile" aria-label="Switch between light and dark mode">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span class="label-text">Light</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="orbs" aria-hidden="true">
+      <div class="orb orb--1"></div>
+      <div class="orb orb--2"></div>
+      <div class="orb orb--3"></div>
+    </div>
+    <div class="container">
+      <div class="hero__grid">
+        <div class="hero__content">
+          <h1 class="hero__name" data-i18n="name">Mohamed Hany</h1>
+          <div class="hero__bar" aria-hidden="true"></div>
+          <div class="role-rotator">
+            <span class="role-rotator__bar" aria-hidden="true"></span>
+            <span class="role-word" id="roleWord">Data Analyst</span>
+          </div>
+          <p class="hero__headline" data-i18n="headline">Data Analyst | Excel, SQL &amp; Power BI | Transforming Raw Data into Actionable Insights to Support Better Business Decisions</p>
+          <div class="hero__btns">
+            <a href="#projects" class="btn glass-primary" data-i18n="btnProjects">View Projects</a>
+            <a href="#contact" class="btn glass" data-i18n="btnContact">Contact Me</a>
+          </div>
+        </div>
+        <div class="chart-figure" id="chartFigure" role="img" aria-label="Performance trend chart">
+          <div class="chart-figure__header">
+            <span class="chart-figure__title" id="chartTitle">Performance trend</span>
+            <span class="chart-figure__hint" id="chartHint">Hover to trace</span>
+          </div>
+          <div class="chart-stage">
+            <!-- Line chart -->
+            <div class="chart-slide is-active" data-chart="0">
+              <svg viewBox="0 0 460 200" preserveAspectRatio="xMidYMid meet" id="lineChart">
+                <defs>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="40" y1="40" x2="440" y2="40" stroke="var(--hairline)" stroke-width="1"/>
+                <line x1="40" y1="100" x2="440" y2="100" stroke="var(--hairline)" stroke-width="1"/>
+                <line x1="40" y1="160" x2="440" y2="160" stroke="var(--hairline)" stroke-width="1"/>
+                <path id="areaPath" fill="url(#areaGrad)" d=""/>
+                <path id="linePath" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d=""/>
+                <circle id="endDot" cx="0" cy="0" r="5" fill="var(--accent)"/>
+                <circle id="pulseRing" cx="0" cy="0" r="5" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.5">
+                  <animate attributeName="r" values="5;14;5" dur="2s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="0.5;0;0.5" dur="2s" repeatCount="indefinite"/>
+                </circle>
+                <line id="guideLine" x1="0" y1="20" x2="0" y2="180" stroke="var(--accent)" stroke-width="1" opacity="0" stroke-dasharray="3 3"/>
+                <circle id="hoverDot" cx="0" cy="0" r="5" fill="var(--accent)" opacity="0"/>
+              </svg>
+            </div>
+            <!-- Bar chart -->
+            <div class="chart-slide" data-chart="1">
+              <svg viewBox="0 0 460 200" preserveAspectRatio="xMidYMid meet" id="barChart">
+                <g id="barsGroup"></g>
+              </svg>
+            </div>
+            <!-- Donut chart -->
+            <div class="chart-slide" data-chart="2">
+              <svg viewBox="0 0 460 200" preserveAspectRatio="xMidYMid meet" id="donutChart">
+                <g id="donutGroup" transform="translate(160,100)"></g>
+                <g id="donutLegend" transform="translate(300,40)"></g>
+                <text id="donutCenterPct" x="160" y="96" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">100%</text>
+                <text id="donutCenterLabel" x="160" y="114" text-anchor="middle" font-size="11" fill="var(--ink-2)">of the work</text>
+              </svg>
+            </div>
+          </div>
+          <div class="chart-figure__footer">
+            <div class="chart-pips">
+              <span class="chart-pip is-active" data-pip="0"></span>
+              <span class="chart-pip" data-pip="1"></span>
+              <span class="chart-pip" data-pip="2"></span>
+            </div>
+            <span class="chart-note" data-i18n="chartNote">Illustrative sample data</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <button class="scroll-cue" id="scrollCue" aria-label="Scroll to About">
+        <span class="scroll-cue__bar"></span>
+      </button>
+      <div class="container">
+        <div class="tool-line" id="toolLine">
+          <div class="tool-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Excel</span></div>
+          <div class="tool-item"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>SQL</span></div>
+          <div class="tool-item"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h16M4 12h10M4 6h16"/><circle cx="18" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg><span>Power BI</span></div>
+          <div class="tool-item"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg><span data-i18n="toolCleaning">Data Cleaning</span></div>
+          <div class="tool-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Pivot Tables</span></div>
+          <div class="tool-item"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg><span data-i18n="toolDashboards">Dashboards</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="about__grid reveal">
+        <div>
+          <p class="eyebrow" data-i18n="aboutEyebrow">About me</p>
+          <h2 class="section-title" data-i18n="aboutTitle">Turning raw data into decisions</h2>
+          <p class="about__lead" data-i18n="aboutLead">Data tells a story. I help businesses hear it.</p>
+        </div>
+        <div>
+          <p class="body-copy" data-i18n="aboutPara">I'm a data analyst. I take messy, incomplete data and turn it into something people can act on: I clean it, dig in, spot what matters, and explain it in plain language.</p>
+          <div class="tool-rows">
+            <div class="tool-row"><strong>Excel</strong><span data-i18n="aboutExcel">Cleaning data, pivot tables, formulas and quick analysis.</span></div>
+            <div class="tool-row"><strong>SQL</strong><span data-i18n="aboutSQL">Pulling, joining and summarizing data from multiple tables.</span></div>
+            <div class="tool-row"><strong>Power BI</strong><span data-i18n="aboutPBI">Dashboards that make performance easy to follow.</span></div>
+          </div>
+          <div class="about__close">
+            <p class="body-copy" data-i18n="aboutClose1">I care less about the numbers and more about what they lead to. If an analysis doesn't help someone make a better decision, it isn't finished.</p>
+            <p class="body-copy" data-i18n="aboutClose2">I'm always learning and building new projects. If you hire for data, or just enjoy turning numbers into insight, let's talk.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="skillsEyebrow">Skills</p>
+      <h2 class="section-title reveal" data-i18n="skillsTitle">Tools I work with every day</h2>
+      <div class="skills-grid">
+        <div class="card skill-card reveal">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <h3>Excel</h3>
+          <p data-i18n="skillExcel">Cleaning, pivot tables, formulas</p>
+        </div>
+        <div class="card skill-card reveal">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+          <h3>SQL</h3>
+          <p data-i18n="skillSQL">Joins, aggregation, reporting queries</p>
+        </div>
+        <div class="card skill-card reveal">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h16M4 12h10M4 6h16"/><circle cx="18" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg></div>
+          <h3>Power BI</h3>
+          <p data-i18n="skillPBI">Dashboards and data modeling</p>
+        </div>
+      </div>
+      <p class="soft-skills-label reveal" data-i18n="softSkillsLabel">Soft skills</p>
+      <div class="soft-skills">
+        <div class="soft-pill reveal"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="soft1">Communication</span></div>
+        <div class="soft-pill reveal"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="soft2">Problem solving</span></div>
+        <div class="soft-pill reveal"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="soft3">Attention to detail</span></div>
+        <div class="soft-pill reveal"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="soft4">Critical thinking</span></div>
+        <div class="soft-pill reveal"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="soft5">Teamwork</span></div>
+        <div class="soft-pill reveal"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="soft6">Time management</span></div>
+        <div class="soft-pill reveal"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="soft7">Adaptability</span></div>
+        <div class="soft-pill reveal"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="soft8">Curiosity</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="servicesEyebrow">Services</p>
+      <h2 class="section-title reveal" data-i18n="servicesTitle">What I can do for your business</h2>
+      <div class="services-grid">
+        <div class="card service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div>
+          <h3 data-i18n="svc1Title">Data Cleaning &amp; Preparation</h3>
+          <p data-i18n="svc1Desc">Messy, incomplete data turned into clean, reliable datasets ready for analysis.</p>
+        </div>
+        <div class="card service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+          <h3 data-i18n="svc2Title">Data Analysis &amp; Reporting</h3>
+          <p data-i18n="svc2Desc">SQL and Excel analysis that answers real business questions and is explained in plain language.</p>
+        </div>
+        <div class="card service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg></div>
+          <h3 data-i18n="svc3Title">Dashboard Design (Power BI)</h3>
+          <p data-i18n="svc3Desc">Interactive dashboards that make performance easy to follow for any team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="processEyebrow">Process</p>
+      <h2 class="section-title reveal" data-i18n="processTitle">How I turn data into decisions</h2>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <div class="process-node glass">01</div>
+          <div class="card process-card">
+            <h3 data-i18n="step1Title">Understand</h3>
+            <p data-i18n="step1Desc">Start from the business question, not the spreadsheet.</p>
+            <div class="process-output"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-i18n="step1Out">A clear question and goal</span></div>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-node glass">02</div>
+          <div class="card process-card">
+            <h3 data-i18n="step2Title">Clean</h3>
+            <p data-i18n="step2Desc">Fix gaps, duplicates and inconsistencies in the raw data.</p>
+            <div class="process-output"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-i18n="step2Out">A reliable dataset</span></div>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-node glass">03</div>
+          <div class="card process-card">
+            <h3 data-i18n="step3Title">Analyze</h3>
+            <p data-i18n="step3Desc">Use SQL and Excel to find the patterns that matter.</p>
+            <div class="process-output"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-i18n="step3Out">Findings backed by data</span></div>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-node glass">04</div>
+          <div class="card process-card">
+            <h3 data-i18n="step4Title">Visualize</h3>
+            <p data-i18n="step4Desc">Turn findings into clear Power BI dashboards.</p>
+            <div class="process-output"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-i18n="step4Out">A dashboard anyone can read</span></div>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-node glass">05</div>
+          <div class="card process-card">
+            <h3 data-i18n="step5Title">Recommend</h3>
+            <p data-i18n="step5Desc">Explain the result simply so people can act on it.</p>
+            <div class="process-output"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-i18n="step5Out">A decision to make</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="pricingEyebrow">Pricing</p>
+      <h2 class="section-title reveal" data-i18n="pricingTitle">Service packages</h2>
+      <div class="pricing-grid">
+        <div class="card price-card reveal">
+          <h3 data-i18n="pkg1Name">Quick Analysis Task</h3>
+          <div class="price-value">$5 - $15</div>
+          <ul class="price-features">
+            <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="pkg1f1">One dataset, one question</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="pkg1f2">Excel or SQL delivery</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="pkg1f3">Clean summary of findings</span></li>
+          </ul>
+          <a href="#contact" class="btn glass" data-i18n="askAbout">Ask about this</a>
+        </div>
+        <div class="card price-card is-featured reveal">
+          <span class="popular-badge" data-i18n="popular">Popular</span>
+          <h3 data-i18n="pkg2Name">Dashboard Project</h3>
+          <div class="price-value">$20 - $30</div>
+          <ul class="price-features">
+            <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="pkg2f1">Power BI dashboard</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="pkg2f2">Data cleaning included</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="pkg2f3">Handover walkthrough</span></li>
+          </ul>
+          <a href="#contact" class="btn glass" data-i18n="askAbout">Ask about this</a>
+        </div>
+        <div class="card price-card reveal">
+          <h3 data-i18n="pkg3Name">Monthly Reporting</h3>
+          <div class="price-value">$40 - $60</div>
+          <ul class="price-features">
+            <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="pkg3f1">Recurring reports</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="pkg3f2">KPI tracking</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="pkg3f3">Ongoing support</span></li>
+          </ul>
+          <a href="#contact" class="btn glass" data-i18n="askAbout">Ask about this</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="projectsEyebrow">Projects</p>
+      <h2 class="section-title reveal" data-i18n="projectsTitle">Selected work</h2>
+      <div class="projects-grid">
+        <div class="card project-card reveal">
+          <div class="project-media">
+            <div class="project-placeholder">
+              <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="chip">SQL</span>
+            <span class="chip" data-i18n="completed">Completed</span>
+          </div>
+          <h3 data-i18n="proj1Title">Retail Shop Database Analysis</h3>
+          <p data-i18n="proj1Desc">End to end SQL project on a retail shop database: schema, joins, aggregations and business questions answered with queries.</p>
+        </div>
+        <div class="card project-card reveal">
+          <div class="project-media">
+            <img src="job-market-overview.png" alt="Job Market Overview: Data Jobs 2024 Power BI dashboard">
+          </div>
+          <div class="project-meta">
+            <span class="chip">Power BI</span>
+            <span class="chip" data-i18n="completed">Completed</span>
+          </div>
+          <h3 data-i18n="proj2Title">Job Market Overview: Data Jobs 2024</h3>
+          <p data-i18n="proj2Desc">Power BI dashboard built on 2,649 data job postings. Median annual salary 135.1K, 27.9% remote, with postings broken down by role, city and month.</p>
+        </div>
+        <div class="card project-card reveal">
+          <div class="project-media">
+            <img src="sales-performance-overview.jpg" alt="Sales Performance Overview Excel dashboard">
+          </div>
+          <div class="project-meta">
+            <span class="chip">Excel</span>
+            <span class="chip" data-i18n="completed">Completed</span>
+          </div>
+          <h3 data-i18n="proj3Title">Sales Performance Overview</h3>
+          <p data-i18n="proj3Desc">Excel dashboard covering 233,081 in sales from 3,900 customers: average purchase $59.76, with breakdowns by category, season, gender, payment method and shipping mode.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certificates">
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="certEyebrow">Certificates</p>
+      <h2 class="section-title reveal" data-i18n="certTitle">Learning and credentials</h2>
+      <div class="card cert-card reveal">
+        <div class="cert-frame" id="certFrame" role="button" tabindex="0" aria-label="Open certificate image">
+          <img src="data-analysis-diploma.png" alt="Data Analysis Diploma certificate">
+        </div>
+        <div class="cert-info">
+          <span class="chip" data-i18n="diploma">Diploma</span>
+          <h3 data-i18n="certName">Data Analysis Diploma</h3>
+          <p class="meta" data-i18n="certIssuer">Creativa Zagazig (ITIDA / TIEC)</p>
+          <p class="meta" data-i18n="certPeriod">September 2026 - December 2026</p>
+          <p class="meta" data-i18n="certHours">84 hours of intensive training</p>
+          <p class="detail" data-i18n="certLine">Certificate of Achievement awarded in recognition of dedication and hard work.</p>
+          <button class="btn glass" id="openCert" data-i18n="openCert">Open</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-block reveal">
+        <p class="eyebrow" data-i18n="contactEyebrow">Contact</p>
+        <h2 class="section-title" data-i18n="contactTitle">Let's turn your numbers into insight</h2>
+        <div class="contact-icons">
+          <a href="mailto:eng.mohameddhany@gmail.com" class="contact-icon glass" aria-label="Email: eng.mohameddhany@gmail.com" title="Email: eng.mohameddhany@gmail.com">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </a>
+          <a href="tel:+201021126952" class="contact-icon glass" aria-label="Phone: 01021126952" title="Phone: 01021126952">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/mohamed-hany-abdo" class="contact-icon glass" target="_blank" rel="noreferrer" aria-label="LinkedIn: mohamed-hany-abdo" title="LinkedIn: mohamed-hany-abdo">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://github.com/Eng-mohameddhany?tab=projects" class="contact-icon glass" target="_blank" rel="noreferrer" aria-label="GitHub: Eng-mohameddhany" title="GitHub: Eng-mohameddhany">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          </a>
+        </div>
+        <a href="mailto:eng.mohameddhany@gmail.com" class="btn glass-primary" data-i18n="sendEmail">Send me an email</a>
+        <br>
+        <a href="#home" class="back-home" data-i18n="backHome">Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__name">Mohamed Hany</p>
+      <p class="footer__role" data-i18n="footerRole">Data Analyst</p>
+      <p class="footer__tools">Excel · SQL · Power BI</p>
+      <p class="footer__find" data-i18n="findMe">Find me on</p>
+      <div class="marketplaces">
+        <a href="https://khamsat.com" target="_blank" rel="noreferrer" aria-label="Khamsat"><img src="khamsat-logo.jpg" alt=""></a>
+        <a href="https://kafiil.com" target="_blank" rel="noreferrer" aria-label="Kafiil"><img src="kafiil-logo.jpg" alt=""></a>
+        <a href="https://www.upwork.com" target="_blank" rel="noreferrer" aria-label="Upwork"><img src="upwork-logo.jpg" alt=""></a>
+      </div>
+      <p class="footer__copy">© <span id="year"></span> Mohamed Hany</p>
+    </div>
+  </footer>
+
+  <!-- Side arrow -->
+  <button class="side-arrow glass" id="sideArrow" aria-label="Go to Home">
+    <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- Chat launcher -->
+  <button class="chat-launcher glass" id="chatLauncher" aria-label="Open the site assistant" aria-expanded="false" aria-controls="chatPanel">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    <span class="chat-launcher__text" data-i18n="askAboutWork">Ask about my work</span>
+  </button>
+
+  <!-- Chat panel -->
+  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Site assistant">
+    <div class="chat-header">
+      <div>
+        <h3 data-i18n="assistantTitle">Site assistant</h3>
+        <p data-i18n="assistantSub">Answers from this page only</p>
+      </div>
+      <button class="chat-close glass" id="chatClose" aria-label="Close assistant">×</button>
+    </div>
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+    <div class="chat-chips" id="chatChips">
+      <button class="chat-chip" data-q="Packages & prices" data-i18n="chip1">Packages &amp; prices</button>
+      <button class="chat-chip" data-q="Projects" data-i18n="chip2">Projects</button>
+      <button class="chat-chip" data-q="Certificates" data-i18n="chip3">Certificates</button>
+      <button class="chat-chip" data-q="How to contact him" data-i18n="chip4">How to contact him</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Type a question" data-i18n-placeholder="chatPlaceholder" autocomplete="off">
+      <button class="chat-send" id="chatSend" aria-label="Send message">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <p class="chat-note" data-i18n="chatNote">No AI here: it matches your words against this page, in English or Arabic. For anything else, <a href="mailto:eng.mohameddhany@gmail.com">email Mohamed</a>.</p>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Certificate image">
+    <div class="lightbox__inner">
+      <button class="lightbox__close glass" id="lightboxClose" aria-label="Close certificate">×</button>
+      <div class="cert-frame" style="cursor:default">
+        <img src="data-analysis-diploma.png" alt="Data Analysis Diploma certificate">
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ===== i18n ===== */
+    const i18n = {
+      en: {
+        name: 'Mohamed Hany',
+        headline: 'Data Analyst | Excel, SQL & Power BI | Transforming Raw Data into Actionable Insights to Support Better Business Decisions',
+        btnProjects: 'View Projects',
+        btnContact: 'Contact Me',
+        chartNote: 'Illustrative sample data',
+        toolCleaning: 'Data Cleaning',
+        toolDashboards: 'Dashboards',
+        aboutEyebrow: 'About me',
+        aboutTitle: 'Turning raw data into decisions',
+        aboutLead: 'Data tells a story. I help businesses hear it.',
+        aboutPara: "I'm a data analyst. I take messy, incomplete data and turn it into something people can act on: I clean it, dig in, spot what matters, and explain it in plain language.",
+        aboutExcel: 'Cleaning data, pivot tables, formulas and quick analysis.',
+        aboutSQL: 'Pulling, joining and summarizing data from multiple tables.',
+        aboutPBI: 'Dashboards that make performance easy to follow.',
+        aboutClose1: "I care less about the numbers and more about what they lead to. If an analysis doesn't help someone make a better decision, it isn't finished.",
+        aboutClose2: "I'm always learning and building new projects. If you hire for data, or just enjoy turning numbers into insight, let's talk.",
+        skillsEyebrow: 'Skills',
+        skillsTitle: 'Tools I work with every day',
+        skillExcel: 'Cleaning, pivot tables, formulas',
+        skillSQL: 'Joins, aggregation, reporting queries',
+        skillPBI: 'Dashboards and data modeling',
+        softSkillsLabel: 'Soft skills',
+        soft1: 'Communication', soft2: 'Problem solving', soft3: 'Attention to detail', soft4: 'Critical thinking',
+        soft5: 'Teamwork', soft6: 'Time management', soft7: 'Adaptability', soft8: 'Curiosity',
+        servicesEyebrow: 'Services',
+        servicesTitle: 'What I can do for your business',
+        svc1Title: 'Data Cleaning & Preparation',
+        svc1Desc: 'Messy, incomplete data turned into clean, reliable datasets ready for analysis.',
+        svc2Title: 'Data Analysis & Reporting',
+        svc2Desc: 'SQL and Excel analysis that answers real business questions and is explained in plain language.',
+        svc3Title: 'Dashboard Design (Power BI)',
+        svc3Desc: 'Interactive dashboards that make performance easy to follow for any team.',
+        processEyebrow: 'Process',
+        processTitle: 'How I turn data into decisions',
+        step1Title: 'Understand', step1Desc: 'Start from the business question, not the spreadsheet.', step1Out: 'A clear question and goal',
+        step2Title: 'Clean', step2Desc: 'Fix gaps, duplicates and inconsistencies in the raw data.', step2Out: 'A reliable dataset',
+        step3Title: 'Analyze', step3Desc: 'Use SQL and Excel to find the patterns that matter.', step3Out: 'Findings backed by data',
+        step4Title: 'Visualize', step4Desc: 'Turn findings into clear Power BI dashboards.', step4Out: 'A dashboard anyone can read',
+        step5Title: 'Recommend', step5Desc: 'Explain the result simply so people can act on it.', step5Out: 'A decision to make',
+        pricingEyebrow: 'Pricing',
+        pricingTitle: 'Service packages',
+        pkg1Name: 'Quick Analysis Task', pkg1f1: 'One dataset, one question', pkg1f2: 'Excel or SQL delivery', pkg1f3: 'Clean summary of findings',
+        pkg2Name: 'Dashboard Project', pkg2f1: 'Power BI dashboard', pkg2f2: 'Data cleaning included', pkg2f3: 'Handover walkthrough',
+        pkg3Name: 'Monthly Reporting', pkg3f1: 'Recurring reports', pkg3f2: 'KPI tracking', pkg3f3: 'Ongoing support',
+        askAbout: 'Ask about this', popular: 'Popular',
+        projectsEyebrow: 'Projects', projectsTitle: 'Selected work', completed: 'Completed',
+        proj1Title: 'Retail Shop Database Analysis',
+        proj1Desc: 'End to end SQL project on a retail shop database: schema, joins, aggregations and business questions answered with queries.',
+        proj2Title: 'Job Market Overview: Data Jobs 2024',
+        proj2Desc: 'Power BI dashboard built on 2,649 data job postings. Median annual salary 135.1K, 27.9% remote, with postings broken down by role, city and month.',
+        proj2s1: 'Postings', proj2s2: 'Median $', proj2s3: 'Remote',
+        proj3Title: 'Sales Performance Overview',
+        proj3Desc: 'Excel dashboard covering 233,081 in sales from 3,900 customers: average purchase $59.76, with breakdowns by category, season, gender, payment method and shipping mode.',
+        proj3s1: 'Total sales', proj3s2: 'Avg purchase', proj3s3: 'Customers', proj3s4: 'Dimensions',
+        certEyebrow: 'Certificates', certTitle: 'Learning and credentials', diploma: 'Diploma',
+        certName: 'Data Analysis Diploma', certIssuer: 'Creativa Zagazig (ITIDA / TIEC)',
+        certPeriod: 'September 2026 - December 2026', certHours: '84 hours of intensive training',
+        certLine: 'Certificate of Achievement awarded in recognition of dedication and hard work.', openCert: 'Open',
+        contactEyebrow: 'Contact', contactTitle: "Let's turn your numbers into insight",
+        sendEmail: 'Send me an email', backHome: 'Back to Home',
+        footerRole: 'Data Analyst', findMe: 'Find me on',
+        askAboutWork: 'Ask about my work',
+        assistantTitle: 'Site assistant', assistantSub: 'Answers from this page only',
+        chip1: 'Packages & prices', chip2: 'Projects', chip3: 'Certificates', chip4: 'How to contact him',
+        chatPlaceholder: 'Type a question',
+        chatNote: 'No AI here: it matches your words against this page, in English or Arabic. For anything else, <a href="mailto:eng.mohameddhany@gmail.com">email Mohamed</a>.',
+        nav: ['Home','About','Skills','Services','Process','Pricing','Projects','Certificates','Contact'],
+        roles: ['Data Analyst','Excel Specialist','SQL Analyst','Power BI Developer'],
+        chartTitles: ['Performance trend','Monthly output','Where the time goes'],
+        chartHints: ['Hover to trace','Hover a bar','Hover a slice'],
+        donutLabels: ['Cleaning','Analysis','Dashboards'],
+        themeLight: 'Light', themeDark: 'Dark',
+      },
+      ar: {
+        name: 'Mohamed Hany',
+        headline: 'محلل بيانات | Excel و SQL و Power BI | أحوّل البيانات الخام إلى رؤى قابلة للتنفيذ لدعم قرارات أعمال أفضل',
+        btnProjects: 'عرض المشاريع',
+        btnContact: 'تواصل معي',
+        chartNote: 'بيانات توضيحية فقط',
+        toolCleaning: 'Data Cleaning',
+        toolDashboards: 'Dashboards',
+        aboutEyebrow: 'عني',
+        aboutTitle: 'تحويل البيانات الخام إلى قرارات',
+        aboutLead: 'البيانات تحكي قصة. أساعد الشركات على سماعها.',
+        aboutPara: 'أنا محلل بيانات. آخذ البيانات الفوضوية وغير المكتملة وأحوّلها إلى شيء يمكن للناس التصرف بناءً عليه: أنظّفها، أتعمّق فيها، أحدّد ما يهم، وأشرحها بلغة بسيطة.',
+        aboutExcel: 'تنظيف البيانات والجداول المحورية والصيغ والتحليل السريع.',
+        aboutSQL: 'سحب البيانات وربطها وتلخيصها من جداول متعددة.',
+        aboutPBI: 'لوحات معلومات تجعل متابعة الأداء سهلة.',
+        aboutClose1: 'أهتم بما تؤدي إليه الأرقام أكثر من الأرقام نفسها. إذا لم يساعد التحليل أحداً على اتخاذ قرار أفضل، فهو غير مكتمل.',
+        aboutClose2: 'أتعلّم دائماً وأبني مشاريع جديدة. إذا كنت توظّف للعمل على البيانات، أو تستمتع بتحويل الأرقام إلى رؤى، فلنتحدث.',
+        skillsEyebrow: 'المهارات',
+        skillsTitle: 'أدوات أعمل بها كل يوم',
+        skillExcel: 'التنظيف والجداول المحورية والصيغ',
+        skillSQL: 'الربط والتجميع واستعلامات التقارير',
+        skillPBI: 'لوحات المعلومات ونمذجة البيانات',
+        softSkillsLabel: 'المهارات الشخصية',
+        soft1: 'التواصل', soft2: 'حل المشكلات', soft3: 'الاهتمام بالتفاصيل', soft4: 'التفكير النقدي',
+        soft5: 'العمل الجماعي', soft6: 'إدارة الوقت', soft7: 'القدرة على التكيّف', soft8: 'حب الاستطلاع',
+        servicesEyebrow: 'الخدمات',
+        servicesTitle: 'ما يمكنني تقديمه لعملك',
+        svc1Title: 'تنظيف البيانات وإعدادها',
+        svc1Desc: 'بيانات فوضوية وغير مكتملة تتحول إلى مجموعات بيانات نظيفة وموثوقة جاهزة للتحليل.',
+        svc2Title: 'تحليل البيانات وإعداد التقارير',
+        svc2Desc: 'تحليل بـ SQL و Excel يجيب عن أسئلة العمل الحقيقية ويُشرح بلغة بسيطة.',
+        svc3Title: 'تصميم لوحات المعلومات (Power BI)',
+        svc3Desc: 'لوحات تفاعلية تجعل متابعة الأداء سهلة لأي فريق.',
+        processEyebrow: 'آلية العمل',
+        processTitle: 'كيف أحوّل البيانات إلى قرارات',
+        step1Title: 'الفهم', step1Desc: 'أبدأ من سؤال العمل، لا من جدول البيانات.', step1Out: 'سؤال وهدف واضحان',
+        step2Title: 'التنظيف', step2Desc: 'إصلاح الفجوات والتكرارات والتناقضات في البيانات الخام.', step2Out: 'مجموعة بيانات موثوقة',
+        step3Title: 'التحليل', step3Desc: 'استخدام SQL و Excel لاكتشاف الأنماط المهمة.', step3Out: 'نتائج مدعومة بالبيانات',
+        step4Title: 'التصور', step4Desc: 'تحويل النتائج إلى لوحات Power BI واضحة.', step4Out: 'لوحة يقرأها الجميع',
+        step5Title: 'التوصية', step5Desc: 'شرح النتيجة ببساطة ليتمكن الناس من التصرف.', step5Out: 'قرار يمكن اتخاذه',
+        pricingEyebrow: 'الأسعار',
+        pricingTitle: 'باقات الخدمات',
+        pkg1Name: 'مهمة تحليل سريعة', pkg1f1: 'مجموعة بيانات واحدة وسؤال واحد', pkg1f2: 'تسليم بـ Excel أو SQL', pkg1f3: 'ملخص نظيف للنتائج',
+        pkg2Name: 'مشروع لوحة معلومات', pkg2f1: 'لوحة Power BI', pkg2f2: 'تنظيف البيانات مشمول', pkg2f3: 'شرح عند التسليم',
+        pkg3Name: 'تقارير شهرية', pkg3f1: 'تقارير متكررة', pkg3f2: 'تتبع مؤشرات الأداء', pkg3f3: 'دعم مستمر',
+        askAbout: 'اسأل عن هذه الباقة', popular: 'الأكثر طلباً',
+        projectsEyebrow: 'المشاريع', projectsTitle: 'أعمال مختارة', completed: 'مكتمل',
+        proj1Title: 'Retail Shop Database Analysis',
+        proj1Desc: 'مشروع SQL متكامل على قاعدة بيانات متجر تجزئة: المخطط والربط والتجميع والإجابة عن أسئلة العمل بالاستعلامات.',
+        proj2Title: 'Job Market Overview: Data Jobs 2024',
+        proj2Desc: 'لوحة Power BI مبنية على 2,649 إعلان وظيفة بيانات. متوسط الراتب السنوي 135.1K، و27.9% عن بُعد، مع تفصيل حسب الدور والمدينة والشهر.',
+        proj2s1: 'إعلانات', proj2s2: 'الوسيط $', proj2s3: 'عن بُعد',
+        proj3Title: 'Sales Performance Overview',
+        proj3Desc: 'لوحة Excel تغطي 233,081 من المبيعات من 3,900 عميل: متوسط الشراء 59.76$، مع تفصيل حسب الفئة والموسم والجنس وطريقة الدفع ووسيلة الشحن.',
+        proj3s1: 'إجمالي المبيعات', proj3s2: 'متوسط الشراء', proj3s3: 'عملاء', proj3s4: 'أبعاد',
+        certEyebrow: 'الشهادات', certTitle: 'التعلّم والاعتمادات', diploma: 'دبلوم',
+        certName: 'Data Analysis Diploma', certIssuer: 'Creativa Zagazig (ITIDA / TIEC)',
+        certPeriod: 'September 2026 - December 2026', certHours: '84 ساعة من التدريب المكثف',
+        certLine: 'شهادة تقدير تقديراً للتفاني والعمل الجاد.', openCert: 'فتح',
+        contactEyebrow: 'تواصل', contactTitle: 'لنحوّل أرقامك إلى رؤى',
+        sendEmail: 'أرسل لي بريداً', backHome: 'العودة للرئيسية',
+        footerRole: 'Data Analyst', findMe: 'تجدني على',
+        askAboutWork: 'اسأل عن عملي',
+        assistantTitle: 'مساعد الموقع', assistantSub: 'يجيب من محتوى هذه الصفحة فقط',
+        chip1: 'الباقات والأسعار', chip2: 'المشاريع', chip3: 'الشهادات', chip4: 'كيف أتواصل معه',
+        chatPlaceholder: 'اكتب سؤالاً',
+        chatNote: 'لا يوجد ذكاء اصطناعي هنا: يطابق كلماتك مع محتوى الصفحة بالعربية أو الإنجليزية. لأي شيء آخر، <a href="mailto:eng.mohameddhany@gmail.com">راسل محمد</a>.',
+        nav: ['الرئيسية','عني','المهارات','الخدمات','آلية العمل','الأسعار','المشاريع','الشهادات','تواصل'],
+        roles: ['Data Analyst','Excel Specialist','SQL Analyst','Power BI Developer'],
+        chartTitles: ['اتجاه الأداء','الإنتاج الشهري','أين يذهب الوقت'],
+        chartHints: ['مرّر للتتبع','مرّر على عمود','مرّر على شريحة'],
+        donutLabels: ['التنظيف','التحليل','لوحات المعلومات'],
+        themeLight: 'فاتح', themeDark: 'داكن',
+      }
+    };
+
+    /* ===== Chat answers ===== */
+    const answers = {
+      en: {
+        greeting: "Hi. I can answer questions about Mohamed's work, services and packages.",
+        thanks: "You're welcome.",
+        about: "Mohamed Hany is a data analyst working with Excel, SQL and Power BI. He takes messy, incomplete data and turns it into something people can act on: he cleans it, digs in, finds what matters, and explains it in plain language.",
+        services: "Three services: Data Cleaning & Preparation, Data Analysis & Reporting (SQL and Excel), and Dashboard Design in Power BI.",
+        pricing: "Three packages: Quick Analysis Task $5 - $15, Dashboard Project $20 - $30, and Monthly Reporting $40 - $60. The exact quote depends on the data and the scope, so he confirms it before starting.",
+        quick: "Quick Analysis Task, $5 - $15: one dataset and one question, delivered in Excel or SQL, with a clean summary of the findings.",
+        dashboard: "Dashboard Project, $20 - $30: a Power BI dashboard, data cleaning included, and a handover walkthrough.",
+        monthly: "Monthly Reporting, $40 - $60: recurring reports, KPI tracking, and ongoing support.",
+        tools: "Excel (cleaning, pivot tables, formulas), SQL (joins, aggregation, reporting queries) and Power BI (dashboards and data modeling).",
+        projects: "Three projects on this page: a Retail Shop Database Analysis in SQL, a Power BI Job Market Overview for 2024 data jobs, and an Excel Sales Performance Overview.",
+        jobMarket: "Job Market Overview: Data Jobs 2024, a Power BI dashboard built on 2,649 data job postings. Median annual salary 135.1K, 27.9% remote, with postings broken down by role, city and month.",
+        sales: "Sales Performance Overview, an Excel dashboard covering 233,081 in sales from 3,900 customers, average purchase $59.76, broken down by category, season, gender, payment method and shipping mode.",
+        retail: "Retail Shop Database Analysis, an end-to-end SQL project: schema, joins, aggregations, and business questions answered with queries.",
+        certificate: "Data Analysis Diploma from Creativa Zagazig (ITIDA / TIEC), September 2026 - December 2026, 84 hours of intensive training.",
+        process: "Five steps: understand the business question, clean the data, analyze it with SQL and Excel, visualize it in Power BI, then recommend a decision in plain language.",
+        contact: "Email eng.mohameddhany@gmail.com, or use the phone, LinkedIn and GitHub links in the Contact section.",
+        availability: "Availability isn't listed on this page, so I won't guess. Ask him directly: eng.mohameddhany@gmail.com.",
+        turnaround: "Timelines depend on the data and the scope, and they aren't listed here. Ask him directly: eng.mohameddhany@gmail.com.",
+        fallback: "That isn't on this page, so I'd rather not guess. Mohamed can answer it directly: eng.mohameddhany@gmail.com.",
+        hello: "Hi. Ask me about Mohamed's services, packages, tools, projects or how to reach him."
+      },
+      ar: {
+        greeting: 'مرحباً. يمكنني الإجابة عن أسئلة حول عمل محمد وخدماته وباقاته.',
+        thanks: 'على الرحب والسعة.',
+        about: 'محمد هاني محلل بيانات يعمل بـ Excel و SQL و Power BI. يأخذ البيانات الفوضوية وغير المكتملة ويحوّلها إلى شيء يمكن التصرف بناءً عليه: ينظّفها ويتعمّق فيها ويجد ما يهم ويشرحه بلغة بسيطة.',
+        services: 'ثلاث خدمات: تنظيف البيانات وإعدادها، وتحليل البيانات وإعداد التقارير (SQL و Excel)، وتصميم لوحات المعلومات في Power BI.',
+        pricing: 'ثلاث باقات: مهمة تحليل سريعة 5$ - 15$، مشروع لوحة معلومات 20$ - 30$، وتقارير شهرية 40$ - 60$. العرض النهائي يعتمد على البيانات والنطاق، ويؤكده قبل البدء.',
+        quick: 'مهمة تحليل سريعة، 5$ - 15$: مجموعة بيانات واحدة وسؤال واحد، تُسلَّم بـ Excel أو SQL، مع ملخص نظيف للنتائج.',
+        dashboard: 'مشروع لوحة معلومات، 20$ - 30$: لوحة Power BI، تنظيف البيانات مشمول، وشرح عند التسليم.',
+        monthly: 'تقارير شهرية، 40$ - 60$: تقارير متكررة، تتبع مؤشرات الأداء، ودعم مستمر.',
+        tools: 'Excel (التنظيف والجداول المحورية والصيغ)، SQL (الربط والتجميع واستعلامات التقارير) و Power BI (لوحات المعلومات ونمذجة البيانات).',
+        projects: 'ثلاثة مشاريع في هذه الصفحة: تحليل قاعدة بيانات متجر تجزئة بـ SQL، ونظرة عامة على سوق وظائف البيانات 2024 بـ Power BI، ونظرة عامة على أداء المبيعات بـ Excel.',
+        jobMarket: 'نظرة عامة على سوق وظائف البيانات 2024: لوحة Power BI مبنية على 2,649 إعلان وظيفة. متوسط الراتب السنوي 135.1K، و27.9% عن بُعد، مع تفصيل حسب الدور والمدينة والشهر.',
+        sales: 'نظرة عامة على أداء المبيعات: لوحة Excel تغطي 233,081 من المبيعات من 3,900 عميل، متوسط الشراء 59.76$، مفصّلة حسب الفئة والموسم والجنس وطريقة الدفع ووسيلة الشحن.',
+        retail: 'تحليل قاعدة بيانات متجر تجزئة: مشروع SQL متكامل يشمل المخطط والربط والتجميع والإجابة عن أسئلة العمل بالاستعلامات.',
+        certificate: 'دبلوم تحليل البيانات من Creativa Zagazig (ITIDA / TIEC)، سبتمبر 2026 - ديسمبر 2026، 84 ساعة من التدريب المكثف.',
+        process: 'خمس خطوات: فهم سؤال العمل، تنظيف البيانات، تحليلها بـ SQL و Excel، تصورها في Power BI، ثم التوصية بقرار بلغة بسيطة.',
+        contact: 'البريد eng.mohameddhany@gmail.com، أو استخدم روابط الهاتف وLinkedIn وGitHub في قسم التواصل.',
+        availability: 'التوفر غير مذكور في هذه الصفحة، لذلك لن أخمن. اسأله مباشرة: eng.mohameddhany@gmail.com.',
+        turnaround: 'المدد الزمنية تعتمد على البيانات والنطاق وغير مذكورة هنا. اسأله مباشرة: eng.mohameddhany@gmail.com.',
+        fallback: 'هذا غير موجود في الصفحة، لذلك أفضل ألا أخمن. يمكن لمحمد أن يجيب مباشرة: eng.mohameddhany@gmail.com.',
+        hello: 'مرحباً. اسألني عن خدمات محمد أو باقاته أو أدواته أو مشاريعه أو كيف تصل إليه.'
+      }
+    };
+
+    const keywords = [
+      { id: 'greeting', pri: 0, en: ['hi','hello','hey','good morning','good evening'], ar: ['مرحبا','اهلا','السلام','صباح','مساء'] },
+      { id: 'thanks', pri: 0, en: ['thanks','thank you','thx'], ar: ['شكرا','شكراً','مشكور'] },
+      { id: 'about', pri: 1, en: ['about','who is','who are you','mohamed','profile','bio'], ar: ['من هو','عن','محمد','نبذة','تعريف'] },
+      { id: 'services', pri: 1, en: ['service','services','what do you offer','what can you do','offer'], ar: ['خدمة','خدمات','ماذا تقدم','ماذا تفعل','تعرض'] },
+      { id: 'pricing', pri: 2, en: ['price','prices','pricing','cost','how much','rate','package','packages','budget','fee','fees'], ar: ['سعر','اسعار','تسعير','تكلفة','كم','باقة','باقات','ميزانية','رسوم'] },
+      { id: 'quick', pri: 3, en: ['quick analysis','quick task','$5','5 - 15','one dataset'], ar: ['تحليل سريع','مهمة سريعة','5$'] },
+      { id: 'dashboard', pri: 3, en: ['dashboard project','dashboard package','$20','20 - 30'], ar: ['مشروع لوحة','باقة لوحة','20$'] },
+      { id: 'monthly', pri: 3, en: ['monthly reporting','monthly package','$40','40 - 60','recurring'], ar: ['تقارير شهرية','باقة شهرية','40$'] },
+      { id: 'tools', pri: 1, en: ['tool','tools','skills','stack','excel','sql','power bi','pivot','powerbi'], ar: ['اداة','ادوات','مهارات','اكسل','سكل','باور بي اي'] },
+      { id: 'projects', pri: 1, en: ['project','projects','portfolio','work','selected work'], ar: ['مشروع','مشاريع','اعمال','معرض'] },
+      { id: 'jobMarket', pri: 4, en: ['job market','data jobs','2024','2649','135.1','remote'], ar: ['سوق الوظائف','وظائف البيانات','2024'] },
+      { id: 'sales', pri: 4, en: ['sales performance','sales overview','233081','3900','59.76'], ar: ['اداء المبيعات','نظرة المبيعات'] },
+      { id: 'retail', pri: 4, en: ['retail','shop database','retail shop'], ar: ['متجر','تجزئة','قاعدة بيانات المتجر'] },
+      { id: 'certificate', pri: 3, en: ['certificate','certificates','diploma','creativa','itida','tiec','credential','training'], ar: ['شهادة','شهادات','دبلوم','كرييتيفا','تدريب'] },
+      { id: 'process', pri: 1, en: ['process','steps','how you work','methodology','approach'], ar: ['الية','خطوات','كيف تعمل','منهجية'] },
+      { id: 'contact', pri: 2, en: ['contact','email','phone','number','linkedin','github','hire','reach','get in touch'], ar: ['تواصل','بريد','ايميل','هاتف','رقم','لينكد','جيت هب','وظف'] },
+      { id: 'availability', pri: 2, en: ['available','availability','free','schedule','when can'], ar: ['متاح','توفر','موعد','متى'] },
+      { id: 'turnaround', pri: 2, en: ['turnaround','timeline','how long','delivery','deadline','timeframe'], ar: ['مدة','جدول زمني','كم يستغرق','تسليم','موعد نهائي'] },
+    ];
+
+    /* ===== State ===== */
+    let theme = 'dark';
+    let lang = 'en';
+    let roleIdx = 0;
+    let chartIdx = 0;
+    let chartPaused = false;
+    let chatOpen = false;
+    let lastScrollY = 0;
+    let scrollTimer = null;
+    let embedded = false;
+    let parentScroll = 0;
+    let parentVH = window.innerHeight;
+
+    const sections = ['home','about','skills','services','process','pricing','projects','certificates','contact'];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ===== Storage helpers ===== */
+    function loadState() {
+      try {
+        const t = localStorage.getItem('mh-theme');
+        if (t === 'light' || t === 'dark') theme = t;
+        const l = localStorage.getItem('mh-lang');
+        if (l === 'ar' || l === 'en') lang = l;
+      } catch (_) {}
+    }
+    function saveTheme(t) {
+      try { localStorage.setItem('mh-theme', t); } catch (_) {}
+    }
+    function saveLang(l) {
+      try { localStorage.setItem('mh-lang', l); } catch (_) {}
+    }
+
+    /* ===== Apply theme / lang ===== */
+    function applyTheme() {
+      document.body.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('color-scheme', theme);
+      const label = theme === 'dark' ? i18n[lang].themeLight : i18n[lang].themeDark;
+      document.querySelectorAll('#themeLabel, #themeToggleMobile .label-text').forEach(el => { el.textContent = label; });
+      // Update sun/moon icon roughly
+      const isDark = theme === 'dark';
+      document.querySelectorAll('#themeIcon, #themeToggleMobile svg').forEach(svg => {
+        svg.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>'
+          : '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
+      });
+    }
+    function applyLang() {
+      document.body.setAttribute('data-lang', lang);
+      document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', lang);
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          if (key === 'chatNote') el.innerHTML = dict[key];
+          else el.textContent = dict[key];
+        }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
+      });
+      // Nav labels
+      const navLinks = document.querySelectorAll('#navLinks .nav__link');
+      const mobileLinks = document.querySelectorAll('#mobilePanel a[data-section]');
+      dict.nav.forEach((label, i) => {
+        if (navLinks[i]) navLinks[i].textContent = label;
+        if (mobileLinks[i]) mobileLinks[i].textContent = label;
+      });
+      // Lang toggle active state
+      document.querySelectorAll('[data-lang-label]').forEach(el => {
+        const isActive = el.getAttribute('data-lang-label') === lang;
+        el.classList.toggle('active-lang', isActive);
+        el.classList.toggle('dim', !isActive);
+      });
+      // Role word
+      document.getElementById('roleWord').textContent = dict.roles[roleIdx];
+      // Chart titles
+      updateChartLabels();
+      // Theme label
+      applyTheme();
+    }
+
+    /* ===== Role rotator ===== */
+    function rotateRole() {
+      if (reducedMotion) return;
+      roleIdx = (roleIdx + 1) % i18n[lang].roles.length;
+      const el = document.getElementById('roleWord');
+      el.style.animation = 'none';
+      el.offsetHeight;
+      el.textContent = i18n[lang].roles[roleIdx];
+      el.style.animation = 'roleIn 0.6s ease';
+    }
+
+    /* ===== Charts ===== */
+    const linePoints = [
+      [40,150],[80,130],[120,140],[160,100],[200,110],[240,70],[280,85],[320,50],[360,60],[400,35],[440,45]
+    ];
+    function initLineChart() {
+      const pts = linePoints;
+      let d = `M${pts[0][0]},${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++) {
+        const cpx = (pts[i-1][0] + pts[i][0]) / 2;
+        d += ` C${cpx},${pts[i-1][1]} ${cpx},${pts[i][1]} ${pts[i][0]},${pts[i][1]}`;
+      }
+      document.getElementById('linePath').setAttribute('d', d);
+      document.getElementById('areaPath').setAttribute('d', d + ` L${pts[pts.length-1][0]},180 L${pts[0][0]},180 Z`);
+      const last = pts[pts.length-1];
+      document.getElementById('endDot').setAttribute('cx', last[0]);
+      document.getElementById('endDot').setAttribute('cy', last[1]);
+      document.getElementById('pulseRing').setAttribute('cx', last[0]);
+      document.getElementById('pulseRing').setAttribute('cy', last[1]);
+    }
+    function initBarChart() {
+      const g = document.getElementById('barsGroup');
+      g.innerHTML = '';
+      const vals = [42,55,38,70,48,62,80,45,58,72,50,65];
+      const bw = 28, gap = 8, base = 180, maxH = 140;
+      vals.forEach((v, i) => {
+        const h = (v / 100) * maxH;
+        const x = 40 + i * (bw + gap);
+        const y = base - h;
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', x);
+        rect.setAttribute('y', y);
+        rect.setAttribute('width', bw);
+        rect.setAttribute('height', h);
+        rect.setAttribute('rx', 4);
+        rect.setAttribute('fill', 'var(--accent)');
+        rect.setAttribute('opacity', '0.35');
+        rect.dataset.value = v;
+        rect.style.cursor = 'pointer';
+        rect.addEventListener('mouseenter', () => {
+          rect.setAttribute('opacity', '1');
+          let label = g.querySelector('.bar-label');
+          if (!label) {
+            label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            label.classList.add('bar-label');
+            label.setAttribute('text-anchor', 'middle');
+            label.setAttribute('font-size', '12');
+            label.setAttribute('font-weight', '700');
+            label.setAttribute('fill', 'var(--accent)');
+            g.appendChild(label);
+          }
+          label.setAttribute('x', x + bw / 2);
+          label.setAttribute('y', y - 6);
+          label.textContent = v;
+        });
+        rect.addEventListener('mouseleave', () => {
+          rect.setAttribute('opacity', '0.35');
+          const label = g.querySelector('.bar-label');
+          if (label) label.remove();
+        });
+        g.appendChild(rect);
+      });
+    }
+    function initDonut() {
+      const data = [
+        { pct: 42, label: 0 },
+        { pct: 31, label: 1 },
+        { pct: 27, label: 2 }
+      ];
+      const g = document.getElementById('donutGroup');
+      g.innerHTML = '';
+      const r = 68, sw = 22;
+      let angle = -90;
+      const colors = ['var(--accent)', 'var(--accent)', 'var(--accent)'];
+      const opacities = [1, 0.65, 0.4];
+      data.forEach((d, i) => {
+        const a = (d.pct / 100) * 360;
+        const start = angle * Math.PI / 180;
+        const end = (angle + a) * Math.PI / 180;
+        const x1 = r * Math.cos(start), y1 = r * Math.sin(start);
+        const x2 = r * Math.cos(end), y2 = r * Math.sin(end);
+        const large = a > 180 ? 1 : 0;
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M${x1},${y1} A${r},${r} 0 ${large} 1 ${x2},${y2}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', colors[i]);
+        path.setAttribute('stroke-width', sw);
+        path.setAttribute('stroke-opacity', opacities[i]);
+        path.setAttribute('stroke-linecap', 'butt');
+        path.dataset.pct = d.pct;
+        path.dataset.label = d.label;
+        path.style.cursor = 'pointer';
+        path.addEventListener('mouseenter', () => {
+          path.setAttribute('stroke-width', 26);
+          document.getElementById('donutCenterPct').textContent = d.pct + '%';
+          document.getElementById('donutCenterLabel').textContent = i18n[lang].donutLabels[d.label];
+        });
+        path.addEventListener('mouseleave', () => {
+          path.setAttribute('stroke-width', sw);
+          document.getElementById('donutCenterPct').textContent = '100%';
+          document.getElementById('donutCenterLabel').textContent = lang === 'ar' ? 'من العمل' : 'of the work';
+        });
+        g.appendChild(path);
+        angle += a;
+      });
+      // Legend
+      const leg = document.getElementById('donutLegend');
+      leg.innerHTML = '';
+      data.forEach((d, i) => {
+        const y = i * 36;
+        const circ = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circ.setAttribute('cx', 8); circ.setAttribute('cy', y + 8); circ.setAttribute('r', 6);
+        circ.setAttribute('fill', 'var(--accent)');
+        circ.setAttribute('opacity', opacities[i]);
+        leg.appendChild(circ);
+        const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t1.setAttribute('x', 22); t1.setAttribute('y', y + 12);
+        t1.setAttribute('font-size', '12'); t1.setAttribute('fill', 'var(--ink)');
+        t1.setAttribute('font-weight', '600');
+        t1.textContent = i18n[lang].donutLabels[d.label];
+        leg.appendChild(t1);
+        const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t2.setAttribute('x', 22); t2.setAttribute('y', y + 26);
+        t2.setAttribute('font-size', '11'); t2.setAttribute('fill', 'var(--ink-2)');
+        t2.textContent = d.pct + '%';
+        leg.appendChild(t2);
+      });
+    }
+    function updateChartLabels() {
+      document.getElementById('chartTitle').textContent = i18n[lang].chartTitles[chartIdx];
+      document.getElementById('chartHint').textContent = i18n[lang].chartHints[chartIdx];
+      document.getElementById('chartFigure').setAttribute('aria-label', i18n[lang].chartTitles[chartIdx]);
+      if (chartIdx === 2) {
+        document.getElementById('donutCenterLabel').textContent = lang === 'ar' ? 'من العمل' : 'of the work';
+        initDonut();
+      }
+    }
+    function showChart(idx) {
+      chartIdx = idx;
+      document.querySelectorAll('.chart-slide').forEach((s, i) => s.classList.toggle('is-active', i === idx));
+      document.querySelectorAll('.chart-pip').forEach((p, i) => p.classList.toggle('is-active', i === idx));
+      updateChartLabels();
+    }
+    function rotateChart() {
+      if (chartPaused || reducedMotion) return;
+      showChart((chartIdx + 1) % 3);
+    }
+    // Line chart hover
+    function setupLineHover() {
+      const svg = document.getElementById('lineChart');
+      const guide = document.getElementById('guideLine');
+      const dot = document.getElementById('hoverDot');
+      svg.addEventListener('mousemove', e => {
+        const rect = svg.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 460;
+        let nearest = linePoints[0], minD = Infinity;
+        linePoints.forEach(p => {
+          const d = Math.abs(p[0] - x);
+          if (d < minD) { minD = d; nearest = p; }
+        });
+        guide.setAttribute('x1', nearest[0]);
+        guide.setAttribute('x2', nearest[0]);
+        guide.setAttribute('opacity', '0.6');
+        dot.setAttribute('cx', nearest[0]);
+        dot.setAttribute('cy', nearest[1]);
+        dot.setAttribute('opacity', '1');
+      });
+      svg.addEventListener('mouseleave', () => {
+        guide.setAttribute('opacity', '0');
+        dot.setAttribute('opacity', '0');
+      });
+    }
+
+    /* ===== Starfield ===== */
+    function initStarfield() {
+      const canvas = document.querySelector('.starfield-canvas');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      let w, h, dpr;
+      let mx = -9999, my = -9999;
+      let mvlx = 0, mvly = 0;
+      let lastT = 0;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        build();
+      }
+      function build() {
+        const isMobile = w < 720;
+        const count = isMobile
+          ? Math.min(120, Math.max(34, Math.round(w * h / 15000)))
+          : Math.min(220, Math.max(34, Math.round(w * h / 11000)));
+        stars = [];
+        for (let i = 0; i < count; i++) {
+          const z = [1, 0.72, 0.48, 0.3][i % 4];
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            z,
+            r: (0.5 + Math.random() * 1.15) * (0.72 + z * 0.5),
+            baseA: (0.18 + Math.random() * 0.26) * (0.55 + z * 0.55),
+            speed: (0.9 + Math.random() * 2.2) * z,
+            hx: (Math.random() - 0.5) * 5 * z,
+            phase: Math.random() * Math.PI * 2,
+            twSpeed: 0.5 + Math.random() * 1.5,
+            ox: 0, oy: 0, vx: 0, vy: 0,
+            accent: Math.random() < 0.15
+          });
+        }
+      }
+      function draw(t) {
+        if (!lastT) lastT = t;
+        const dt = Math.min((t - lastT) / 1000, 0.05);
+        lastT = t;
+        ctx.clearRect(0, 0, w, h);
+        const isLight = theme === 'light';
+        const col = isLight ? [174, 130, 30] : [226, 232, 255];
+        const acol = isLight ? [168, 116, 12] : [139, 147, 255];
+        const radius = w < 720 ? 145 : 205;
+
+        stars.forEach(s => {
+          if (!reducedMotion) {
+            s.y -= s.speed * dt * 60 * 0.016;
+            s.x += s.hx * dt;
+            if (s.y < -4) s.y = h + 4;
+            if (s.y > h + 4) s.y = -4;
+            if (s.x < -4) s.x = w + 4;
+            if (s.x > w + 4) s.x = -4;
+
+            const dx = s.x - mx, dy = s.y - my;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < radius && dist > 0) {
+              const force = (1 - dist / radius) * s.z * 2.5;
+              s.vx += (dx / dist) * force * 0.4;
+              s.vy += (dy / dist) * force * 0.4;
+              s.vx += mvlx * 0.25 * s.z;
+              s.vy += mvly * 0.25 * s.z;
+            }
+            s.vx += -s.ox * 10 * dt - s.vx * 4.5 * dt;
+            s.vy += -s.oy * 10 * dt - s.vy * 4.5 * dt;
+            s.ox += s.vx * dt;
+            s.oy += s.vy * dt;
+          }
+
+          const tw = reducedMotion ? 1 : (0.7 + 0.3 * Math.sin(t * 0.001 * s.twSpeed + s.phase));
+          let a = s.baseA * tw;
+          let r = s.r;
+          const dx2 = (s.x + s.ox) - mx, dy2 = (s.y + s.oy) - my;
+          const dist2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
+          if (dist2 < radius) {
+            const boost = 1 - dist2 / radius;
+            a = Math.min(0.95, a + boost * 0.5);
+            r *= 1 + boost * 0.75;
+          }
+          const c = s.accent ? acol : col;
+          ctx.beginPath();
+          ctx.arc(s.x + s.ox, s.y + s.oy, r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+          ctx.fill();
+        });
+        if (!reducedMotion) requestAnimationFrame(draw);
+      }
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 150);
+      });
+      window.addEventListener('pointermove', e => {
+        mvlx = e.movementX || 0;
+        mvly = e.movementY || 0;
+        mx = e.clientX;
+        my = e.clientY;
+      });
+      resize();
+      if (reducedMotion) {
+        // static draw once
+        const t = performance.now();
+        lastT = t;
+        draw(t);
+      } else {
+        requestAnimationFrame(draw);
+      }
+    }
+
+    /* ===== Scroll / nav / active section ===== */
+    function getScrollY() {
+      return embedded ? parentScroll : window.scrollY;
+    }
+    function getVH() {
+      return embedded ? parentVH : window.innerHeight;
+    }
+    function updateNavStuck() {
+      const nav = document.getElementById('nav');
+      nav.classList.toggle('is-stuck', getScrollY() > 24);
+    }
+    function updateActiveSection() {
+      const sy = getScrollY();
+      const vh = getVH();
+      let active = 'home';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const top = el.getBoundingClientRect().top + (embedded ? 0 : sy) - (embedded ? parentScroll : 0);
+        // Use offsetTop relative approach
+        const rect = el.getBoundingClientRect();
+        const absTop = embedded ? rect.top + parentScroll : rect.top + window.scrollY;
+        if (absTop < sy + vh * 0.4) active = id;
+      });
+      document.querySelectorAll('.nav__link, #mobilePanel a[data-section]').forEach(a => {
+        a.classList.toggle('is-active', a.getAttribute('data-section') === active);
+      });
+      // Side arrow target
+      const idx = sections.indexOf(active);
+      const prevIdx = (idx - 1 + sections.length) % sections.length;
+      const prev = sections[prevIdx];
+      const arrow = document.getElementById('sideArrow');
+      const navLabels = i18n[lang].nav;
+      arrow.setAttribute('aria-label', `Go to ${navLabels[prevIdx]}`);
+      arrow.dataset.target = prev;
+    }
+    function onScroll() {
+      const sy = getScrollY();
+      updateNavStuck();
+      updateActiveSection();
+      // Launcher hide
+      if (!chatOpen) {
+        const delta = Math.abs(sy - lastScrollY);
+        if (delta > 8) {
+          document.getElementById('chatLauncher').classList.add('is-away');
+          clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(() => {
+            document.getElementById('chatLauncher').classList.remove('is-away');
+          }, 650);
+        }
+      }
+      lastScrollY = sy;
+    }
+
+    /* ===== Side arrow ===== */
+    document.getElementById('sideArrow').addEventListener('click', () => {
+      const target = document.getElementById('sideArrow').dataset.target || 'home';
+      document.getElementById(target).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    /* ===== Scroll cue ===== */
+    document.getElementById('scrollCue').addEventListener('click', () => {
+      document.getElementById('about').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    /* ===== Burger ===== */
+    const burger = document.getElementById('burger');
+    const mobilePanel = document.getElementById('mobilePanel');
+    burger.addEventListener('click', () => {
+      const open = !mobilePanel.classList.contains('is-open');
+      mobilePanel.classList.toggle('is-open', open);
+      burger.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', open);
+    });
+    mobilePanel.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobilePanel.classList.remove('is-open');
+        burger.classList.remove('is-open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        mobilePanel.classList.remove('is-open');
+        burger.classList.remove('is-open');
+        closeChat();
+        closeLightbox();
+      }
+    });
+    document.addEventListener('click', e => {
+      if (mobilePanel.classList.contains('is-open') && !mobilePanel.contains(e.target) && !burger.contains(e.target)) {
+        mobilePanel.classList.remove('is-open');
+        burger.classList.remove('is-open');
+      }
+    });
+
+    /* ===== Theme / Lang toggles ===== */
+    function toggleTheme() {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      saveTheme(theme);
+      applyTheme();
+    }
+    function toggleLang() {
+      lang = lang === 'en' ? 'ar' : 'en';
+      saveLang(lang);
+      applyLang();
+    }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
+    document.getElementById('langToggle').addEventListener('click', toggleLang);
+    document.getElementById('langToggleMobile').addEventListener('click', toggleLang);
+
+    /* ===== Reveal on scroll ===== */
+    function initReveal() {
+      if (reducedMotion) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const siblings = el.parentElement ? Array.from(el.parentElement.children).filter(c => c.classList.contains('reveal')) : [];
+            const idx = siblings.indexOf(el);
+            setTimeout(() => el.classList.add('is-visible'), idx * 60);
+            io.unobserve(el);
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }
+
+    /* ===== Certificate lightbox ===== */
+    function openLightbox() {
+      document.getElementById('lightbox').classList.add('is-open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('is-open');
+    }
+    document.getElementById('certFrame').addEventListener('click', openLightbox);
+    document.getElementById('certFrame').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); } });
+    document.getElementById('openCert').addEventListener('click', openLightbox);
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox').addEventListener('click', e => {
+      if (e.target.id === 'lightbox') closeLightbox();
+    });
+
+    /* ===== Chat ===== */
+    function normalize(str) {
+      let s = str.toLowerCase();
+      // Arabic diacritics & tatweel
+      s = s.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+      // Unify alef / hamza forms
+      s = s.replace(/[أإآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+      s = s.replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+      return s;
+    }
+    function stripDefinite(str) {
+      return str.split(' ').map(w => {
+        if (w.length > 3 && w.startsWith('ال')) return w.slice(2);
+        return w;
+      }).join(' ');
+    }
+    function matchAnswer(question) {
+      const hasArabic = /[\u0600-\u06FF]/.test(question);
+      const replyLang = hasArabic ? 'ar' : (/[a-zA-Z]/.test(question) ? 'en' : lang);
+      const n1 = normalize(question);
+      const n2 = stripDefinite(n1);
+      let best = null, bestScore = 0, bestPri = -1;
+      keywords.forEach(entry => {
+        let score = 0;
+        const lists = [...entry.en, ...entry.ar];
+        lists.forEach(kw => {
+          const k = normalize(kw);
+          if (k.includes(' ')) {
+            if (n1.includes(k) || n2.includes(k)) score += 2;
+          } else {
+            const re = new RegExp('(?:^|\\s)' + k);
+            if (re.test(n1) || re.test(n2)) score += 1;
+          }
+        });
+        if (score > bestScore || (score === bestScore && entry.pri > bestPri)) {
+          bestScore = score;
+          bestPri = entry.pri;
+          best = entry.id;
+        }
+      });
+      if (!best || bestScore === 0) return { text: answers[replyLang].fallback, lang: replyLang };
+      return { text: answers[replyLang][best], lang: replyLang };
+    }
+    function addBubble(text, who) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = 'bubble bubble--' + who;
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+    function showTyping() {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = 'typing';
+      div.id = 'typingInd';
+      div.innerHTML = '<span></span><span></span><span></span>';
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+    function hideTyping() {
+      const el = document.getElementById('typingInd');
+      if (el) el.remove();
+    }
+    function sendQuestion(q) {
+      if (!q.trim()) return;
+      addBubble(q, 'user');
+      showTyping();
+      setTimeout(() => {
+        hideTyping();
+        const res = matchAnswer(q);
+        addBubble(res.text, 'bot');
+      }, 420);
+    }
+    function openChat() {
+      chatOpen = true;
+      document.getElementById('chatPanel').classList.add('is-open');
+      document.getElementById('chatLauncher').setAttribute('aria-expanded', 'true');
+      document.getElementById('chatLauncher').classList.add('is-panel-open');
+      document.getElementById('chatLauncher').classList.remove('is-away');
+      const log = document.getElementById('chatLog');
+      if (!log.children.length) {
+        addBubble(answers[lang].hello, 'bot');
+      }
+    }
+    function closeChat() {
+      chatOpen = false;
+      document.getElementById('chatPanel').classList.remove('is-open');
+      document.getElementById('chatLauncher').setAttribute('aria-expanded', 'false');
+      document.getElementById('chatLauncher').classList.remove('is-panel-open');
+    }
+    document.getElementById('chatLauncher').addEventListener('click', () => {
+      if (chatOpen) closeChat(); else openChat();
+    });
+    document.getElementById('chatClose').addEventListener('click', closeChat);
+    document.getElementById('chatSend').addEventListener('click', () => {
+      const input = document.getElementById('chatInput');
+      sendQuestion(input.value);
+      input.value = '';
+    });
+    document.getElementById('chatInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const input = document.getElementById('chatInput');
+        sendQuestion(input.value);
+        input.value = '';
+      }
+    });
+    document.querySelectorAll('.chat-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const q = chip.getAttribute('data-q') || chip.textContent;
+        sendQuestion(q);
+      });
+    });
+
+    /* ===== Embed detection ===== */
+    function detectEmbed() {
+      try {
+        if (window.parent && window.parent !== window) {
+          embedded = true;
+          window.addEventListener('message', e => {
+            if (e.data && typeof e.data.scrollY === 'number') {
+              parentScroll = e.data.scrollY;
+              if (typeof e.data.viewportHeight === 'number') parentVH = e.data.viewportHeight;
+              onScroll();
+            }
+          });
+        }
+      } catch (_) {}
+    }
+
+    /* ===== Init ===== */
+    loadState();
+    applyTheme();
+    applyLang();
+    document.getElementById('year').textContent = new Date().getFullYear();
+    initLineChart();
+    initBarChart();
+    initDonut();
+    setupLineHover();
+    initStarfield();
+    initReveal();
+    detectEmbed();
+    updateNavStuck();
+    updateActiveSection();
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (!reducedMotion) {
+      setInterval(rotateRole, 2600);
+      setInterval(rotateChart, 6000);
+    }
+    document.getElementById('chartFigure').addEventListener('mouseenter', () => { chartPaused = true; });
+    document.getElementById('chartFigure').addEventListener('mouseleave', () => { chartPaused = false; });
+  })();
+  </script>
+</body>
+</html>
